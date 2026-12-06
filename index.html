@@ -1,38 +1,438 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>KMZ Field Navigator</title><style>
-:root{--bg:#0b1220;--p:#142136;--line:#293b53;--txt:#edf4ff;--muted:#91a3bb;--blue:#438cff;--cyan:#5de0d0}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#1a3152,transparent 40%),var(--bg);color:var(--txt);font:15px system-ui,sans-serif}.shell{max-width:1400px;margin:auto;padding:22px}header,.brand,.head,.actions,.toolbar,.metrics,.stats,.routehead{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{justify-content:flex-start}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#4d91ff,#50d8c7);display:grid;place-items:center;color:#061426;font-size:26px;font-weight:900}h1{font-size:20px;margin:0}h2{font-size:15px;margin:0}.sub,.tiny{color:var(--muted);font-size:12px}.pill,.tag,.metric{border:1px solid var(--line);background:#142238;border-radius:99px;padding:7px 10px;font-size:12px;color:#c8d8ee}.grid{display:grid;grid-template-columns:330px 1fr;gap:18px;margin-top:22px}.panel{background:linear-gradient(180deg,#142136,#101a2a);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 14px 45px #0002}.pad,.content{padding:18px}.head{margin-bottom:12px}.btn{border:1px solid #344b69;background:#1c304b;color:#eaf3ff;border-radius:11px;padding:10px 13px;font-weight:650;cursor:pointer}.primary{background:linear-gradient(135deg,#438cff,#3572e7);border-color:#5798ff}.small{padding:7px 10px;font-size:12px}.drop{border:1px dashed #49617e;background:#101d2e;border-radius:16px;padding:18px;text-align:center;margin-top:12px}.drop strong{display:block;margin:6px}.drop p{font-size:12px;color:var(--muted)}.stats{margin-top:14px;gap:8px}.stat{flex:1;background:#0e1929;border:1px solid #22334a;border-radius:13px;padding:11px}.stat b{display:block;font-size:21px}.stat span{font-size:11px;color:var(--muted)}.files{display:grid;gap:7px;margin-top:12px;max-height:220px;overflow:auto}.file{display:flex;justify-content:space-between;gap:8px;background:#101b2b;border:1px solid #24364d;padding:9px;border-radius:10px;font-size:12px}.file span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.file em{font-style:normal;color:var(--cyan)}.status{margin-top:12px;padding:10px;border-radius:11px;background:#0d1b2b;border:1px solid #24364d;color:#b8cbe2;font-size:12px}.good{color:#8de7c3!important}.warn{color:#ffd08b!important}.toolbar{margin:12px 0;flex-wrap:wrap}input[type=search]{flex:1;min-width:180px;background:#0d1929;color:white;border:1px solid #2b3e57;border-radius:11px;padding:11px}.metrics{justify-content:flex-start;flex-wrap:wrap}.mainhead{padding:18px;border-bottom:1px solid var(--line)}.tablewrap{overflow:auto;border:1px solid #26374d;border-radius:13px}table{border-collapse:collapse;width:100%;min-width:650px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #24344a;font-size:13px}th{background:#1a2a40;color:#a9bfd9;font-size:11px;text-transform:uppercase}tr:last-child td{border:0}tbody tr:hover{background:#1b2c43}.distance{color:#9ce6d3;white-space:nowrap}.rowbtn{border:1px solid #36577b;background:#173453;color:#d9ebff;border-radius:8px;padding:7px;cursor:pointer}.route{margin-top:16px;padding:15px;background:#0f1c2d;border:1px solid #293d56;border-radius:14px}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.chip{background:#1a2b42;border:1px solid #314966;border-radius:9px;padding:7px 9px;font-size:12px}.chip button{border:0;background:none;color:#ff9da5;cursor:pointer}.empty{text-align:center;padding:42px;color:var(--muted)}footer{text-align:center;color:#6f829c;font-size:11px;padding:18px}@media(max-width:850px){.shell{padding:12px}.grid{grid-template-columns:1fr}.pad,.content{padding:14px}}@media(max-width:460px){.pill{display:none}.actions .btn{flex:1}}
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <title>Duka Zayıf Akım</title>
+  <style>
+    :root{--bg:#0b1220;--p:#142136;--line:#293b53;--txt:#edf4ff;--muted:#91a3bb;--blue:#438cff;--cyan:#5de0d0}
+    *{box-sizing:border-box}
+    html,body{max-width:100%;overflow-x:hidden}
+    body{margin:0;background:radial-gradient(ellipse at 10% 0%,#1a3152,transparent 40%),var(--bg);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-text-size-adjust:100%}
+    .shell{max-width:1400px;margin:auto;padding:22px}
+    header,.brand,.head,.actions,.toolbar,.metrics,.stats,.routehead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{justify-content:flex-start;min-width:0}
+    .brand>div{min-width:0}
+    .logo{width:46px;height:46px;flex:none;border-radius:14px;background:linear-gradient(135deg,#4d91ff,#50d8c7);display:grid;place-items:center;color:#061426;font-size:24px;font-weight:900;overflow:hidden;border:1px solid #355070}
+    .logo img{width:100%;height:100%;object-fit:cover;display:block}
+    h1{font-size:20px;margin:0;line-height:1.2}
+    h2{font-size:15px;margin:0;line-height:1.25}
+    .sub,.tiny{color:var(--muted);font-size:12px;line-height:1.4}
+    .pill,.tag,.metric{border:1px solid var(--line);background:#142238;border-radius:99px;padding:7px 10px;font-size:12px;color:#c8d8ee;white-space:nowrap}
+    .grid{display:grid;grid-template-columns:330px minmax(0,1fr);gap:18px;margin-top:22px}
+    .panel{background:linear-gradient(180deg,#142136,#101a2a);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 14px 45px #0002;min-width:0}
+    .pad,.content{padding:18px}
+    .head{margin-bottom:12px}
+    .btn{border:1px solid #344b69;background:#1c304b;color:#eaf3ff;border-radius:11px;padding:10px 13px;font-weight:650;cursor:pointer;font-size:13px;touch-action:manipulation}
+    .btn:active{transform:scale(0.99)}
+    .primary{background:linear-gradient(135deg,#438cff,#3572e7);border-color:#5798ff}
+    .small{padding:7px 10px;font-size:12px}
+    .drop{border:1px dashed #49617e;background:#101d2e;border-radius:16px;padding:18px;text-align:center;margin-top:12px}
+    .drop strong{display:block;margin:6px}
+    .drop p{font-size:12px;color:var(--muted);margin:6px 0 12px}
+    .stats{margin-top:14px;gap:8px}
+    .stat{flex:1;min-width:0;background:#0e1929;border:1px solid #22334a;border-radius:13px;padding:11px}
+    .stat b{display:block;font-size:21px}
+    .stat span{font-size:11px;color:var(--muted)}
+    .files{display:grid;gap:7px;margin-top:12px;max-height:220px;overflow:auto}
+    .file{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#101b2b;border:1px solid #24364d;padding:9px;border-radius:10px;font-size:12px}
+    .file span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+    .file em{font-style:normal;color:var(--cyan);flex:none}
+    .file button{flex:none;border:0;background:#3a202b;color:#ffadb5;border-radius:7px;padding:5px 8px;cursor:pointer}
+    .status{margin-top:12px;padding:10px;border-radius:11px;background:#0d1b2b;border:1px solid #24364d;color:#b8cbe2;font-size:12px;line-height:1.45}
+    .good{color:#8de7c3!important}
+    .warn{color:#ffd08b!important}
+    .toolbar{margin:12px 0;flex-wrap:wrap}
+    input[type=search]{flex:1;min-width:180px;background:#0d1929;color:white;border:1px solid #2b3e57;border-radius:11px;padding:11px;font-size:14px}
+    .metrics{justify-content:flex-start;flex-wrap:wrap;gap:8px}
+    .mainhead{padding:18px;border-bottom:1px solid var(--line)}
+    .tablewrap{overflow:auto;-webkit-overflow-scrolling:touch;border:1px solid #26374d;border-radius:13px}
+    table{border-collapse:collapse;width:100%;min-width:620px}
+    th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #24344a;font-size:13px}
+    th{background:#1a2a40;color:#a9bfd9;font-size:11px;text-transform:uppercase}
+    tr:last-child td{border:0}
+    tbody tr:hover{background:#1b2c43}
+    .distance{color:#9ce6d3;white-space:nowrap}
+    .rowbtn{border:1px solid #36577b;background:#173453;color:#d9ebff;border-radius:8px;padding:7px 9px;cursor:pointer;white-space:nowrap}
+    .route{margin-top:16px;padding:15px;background:#0f1c2d;border:1px solid #293d56;border-radius:14px}
+    .chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+    .chip{background:#1a2b42;border:1px solid #314966;border-radius:9px;padding:7px 9px;font-size:12px;display:inline-flex;align-items:center;gap:6px}
+    .chip button{border:0;background:none;color:#ff9da5;cursor:pointer;font-size:14px;padding:0 2px}
+    .empty{text-align:center;padding:36px 16px;color:var(--muted)}
+    footer{text-align:center;color:#6f829c;font-size:11px;padding:18px;line-height:1.5}
 
-/* Açılış ekranı */
-#loader{position:fixed;inset:0;z-index:9999;background:radial-gradient(ellipse at 50% 38%,#203e62,#080e19 72%);display:grid;place-items:center;transition:opacity .65s ease,visibility .65s ease}#loader.hide{opacity:0;visibility:hidden;pointer-events:none}.loader-card{text-align:center;display:grid;justify-items:center;gap:15px}.loader-art{width:min(76vw,330px);height:190px;border-radius:26px;border:1px solid #365575;background:linear-gradient(145deg,#183553,#0d1a2b);display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:0 25px 80px #0008}.loader-art:before,.loader-art:after{content:"";position:absolute;border:1px solid #4b91cb55;border-radius:50%;width:230px;height:230px}.loader-art:after{width:160px;height:160px}.loader-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}.loader-symbol{z-index:1;width:72px;height:72px;border-radius:23px;background:linear-gradient(135deg,#59a0ff,#55dfc9);display:grid;place-items:center;color:#061426;font-size:42px;font-weight:900;box-shadow:0 0 42px #55baff66}.loader-name{font-size:19px;font-weight:800;letter-spacing:.5px}.loader-caption{color:#91a3bb;font-size:12px}.loader-bar{width:170px;height:3px;background:#263b54;border-radius:8px;overflow:hidden}.loader-bar:after{content:"";display:block;height:100%;width:40%;background:#5de0d0;animation:loadmove 1.2s ease-in-out infinite alternate}@keyframes loadmove{from{transform:translateX(0)}to{transform:translateX(150%)}}
-#map{height:360px;min-height:260px;background:#0d1929;border-radius:14px;border:1px solid #293d56;overflow:hidden;margin-bottom:16px}.leaflet-container{font:13px system-ui,sans-serif}.drop.drag{border-color:#5de0d0;background:#142b3b}.file{align-items:center}.file button{flex:none;border:0;background:#3a202b;color:#ffadb5;border-radius:7px;padding:5px 8px;cursor:pointer}
-</style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" /></head><body><div id="loader" aria-label="Uygulama yükleniyor"><div class="loader-card"><div class="loader-art"><img alt="Harita topoğrafya görseli" class="loader-image" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 640 360%27%3E%3Crect width=%27640%27 height=%27360%27 fill=%27%230e2032%27/%3E%3Cg fill=%27none%27 stroke=%27%235b9ac1%27 stroke-width=%273%27 opacity=%27.65%27%3E%3Cpath d=%27M-30 80 Q100 10 210 90 T450 75 T700 80 M-30 140 Q100 70 210 150 T450 135 T700 140 M-30 210 Q100 140 210 220 T450 205 T700 210 M-30 280 Q100 210 210 290 T450 275 T700 280%27/%3E%3C/g%3E%3C/svg%3E"><div class="loader-symbol">⌖</div></div><div class="loader-name">KMZ FIELD NAVIGATOR</div><div class="loader-caption">Harita ve kütüphane hazırlanıyor…</div><div class="loader-bar"></div></div></div><div class="shell"><header><div class="brand"><div class="logo">⌖</div><div><h1>KMZ Field Navigator</h1><div class="sub">KMZ tabanlı saha bulma ve navigasyon paneli</div></div></div><span class="pill" id="gpsPill">● Konum bekleniyor</span></header><div class="grid"><aside class="panel"><div class="pad"><div class="head"><h2>KMZ Kütüphanesi</h2><span class="tag">DOSYA MERKEZİ</span></div><div class="tiny">Seçtiğin klasördeki veya seçtiğin tüm KMZ dosyalarındaki saha kayıtları tek listede birleştirilir.</div><div class="drop"><div style="font-size:28px">▱</div><strong>KMZ dosyalarını içe aktar</strong><p>Klasör seçimi desteklenmiyorsa çoklu dosya seçimini kullan.</p><div class="actions"><button class="btn primary" id="folderBtn">Klasör seç</button><button class="btn" id="filesBtn">Dosya seç</button></div><input id="fileInput" type="file" accept=".kmz,.kml" multiple hidden></div><div class="stats"><div class="stat"><b id="fileCount">0</b><span>KMZ dosyası</span></div><div class="stat"><b id="recordCount">0</b><span>Konum kaydı</span></div><div class="stat"><b id="selectedCount">0</b><span>Seçili saha</span></div></div><div class="head" style="margin-top:20px"><h2>Dosyalar</h2><button class="btn small" id="clearBtn">Temizle</button></div><div class="files" id="fileList"><div class="tiny">Henüz dosya eklenmedi.</div></div><div class="status" id="status">Başlamak için KMZ dosyalarını seç. Dosyalar tarayıcıda işlenir.</div></div></aside><main class="panel"><div class="mainhead"><div class="head"><div><h2>Saha Listesi</h2><div class="tiny">Kayıtları bul, seç ve en yakından uzağa sırala.</div></div><span class="tag" id="sortLabel">SIRALAMA: DOSYA</span></div><div class="toolbar"><input type="search" id="searchInput" placeholder="Saha adı, dosya veya alan ara..."><button class="btn" id="gpsBtn">◎ Konumumu al</button><button class="btn" id="sortBtn">↕ Mesafeye göre sırala</button></div><div class="metrics"><span class="metric" id="locationMetric">GPS: henüz alınmadı</span><span class="metric" id="visibleMetric">0 kayıt gösteriliyor</span><span class="metric">Mesafe: kuş uçuşu</span></div></div><div class="content"><div id="map" role="application" aria-label="KMZ konum haritası"></div><div class="tablewrap"><table><thead><tr><th>Seç</th><th>Saha / kayıt adı</th><th>KMZ kaynağı</th><th>Koordinat</th><th>Mesafe</th><th></th></tr></thead><tbody id="recordBody"><tr><td colspan="6"><div class="empty">⌖<br><b>Henüz saha verisi yok</b><div class="tiny">KMZ dosyalarını eklediğinde kayıtlar burada görünecek.</div></div></td></tr></tbody></table></div><div class="route"><div class="routehead"><div><h2>Gitmek istediğim sahalar</h2><div class="tiny">Seçtiğin kayıtlar burada toplanır.</div></div><button class="btn primary small" id="openAllBtn">Seçili sahaları aç</button></div><div class="chips" id="routeItems"><span class="tiny">Henüz saha seçmedin.</span></div><div class="tiny" style="margin-top:10px">Seçili noktalar Google Maps yol tarifi bağlantısında açılır. Çok sayıda durakta Google Maps sınırları olabilir.</div></div></div></main></div><footer>KMZ FIELD NAVIGATOR · Veriler bu tarayıcıda IndexedDB ile saklanır; sunucuya yüklenmez.</footer></div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script><script>
-const $=id=>document.getElementById(id);const pageStarted=performance.now();
-let records=[],files=[],selected=new Set(),gps=null,byDistance=false,db,leafletMap,markerLayer;
-const DB_NAME='kmz-field-navigator',DB_VERSION=1,STORE='datasets';
-function status(t,c=''){ $('status').textContent=t;$('status').className='status '+c }
-function esc(s){return String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))}
-function km(a,b,c,d){const r=x=>x*Math.PI/180,R=6371,dl=r(c-a),dn=r(d-b),x=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
-function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'id'})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
-function dbAll(){return new Promise((resolve,reject)=>{const r=db.transaction(STORE,'readonly').objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error)})}
-function dbPut(v){return new Promise((resolve,reject)=>{const t=db.transaction(STORE,'readwrite');t.objectStore(STORE).put(v);t.oncomplete=resolve;t.onerror=()=>reject(t.error)})}
-function dbDelete(id){return new Promise((resolve,reject)=>{const t=db.transaction(STORE,'readwrite');t.objectStore(STORE).delete(id);t.oncomplete=resolve;t.onerror=()=>reject(t.error)})}
-function dbClear(){return new Promise((resolve,reject)=>{const t=db.transaction(STORE,'readwrite');t.objectStore(STORE).clear();t.oncomplete=resolve;t.onerror=()=>reject(t.error)})}
-function parseKml(xml,file){const doc=new DOMParser().parseFromString(xml,'application/xml');if(doc.querySelector('parsererror'))throw Error('KML XML okunamadı');let out=[];for(const pm of doc.getElementsByTagNameNS('*','Placemark')){let name=pm.getElementsByTagNameNS('*','name')[0]?.textContent.trim()||'Kayıt '+(out.length+1),fields={};for(const d of pm.getElementsByTagNameNS('*','Data')){let k=d.getAttribute('name'),v=d.getElementsByTagNameNS('*','value')[0]?.textContent.trim();if(k&&v)fields[k]=v}for(const d of pm.getElementsByTagNameNS('*','SimpleData')){let k=d.getAttribute('name'),v=d.textContent.trim();if(k&&v)fields[k]=v}let p=[...pm.getElementsByTagNameNS('*','Point')][0],co=p?.getElementsByTagNameNS('*','coordinates')[0]?.textContent.trim();if(!co)continue;let z=co.split(/\s+/)[0].split(','),lon=+z[0],lat=+z[1];if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)continue;out.push({id:crypto.randomUUID?.()||String(Date.now()+Math.random()),name,file,fields,lat,lon})}return out}
-// KMZ, ZIP biçimidir. KML dosyasını ZIP merkez dizininden bulur; harici ZIP kütüphanesi gerekmez.
-async function extractKmlFromKmz(buffer){const u=new Uint8Array(buffer),v=new DataView(buffer);let eocd=-1;for(let i=u.length-22;i>=Math.max(0,u.length-65558);i--){if(v.getUint32(i,true)===0x06054b50){eocd=i;break}}if(eocd<0)throw Error('Geçerli ZIP/KMZ dizini bulunamadı');const count=v.getUint16(eocd+10,true),cdOffset=v.getUint32(eocd+16,true);let p=cdOffset,candidates=[];for(let n=0;n<count;n++){if(v.getUint32(p,true)!==0x02014b50)throw Error('KMZ merkez dizini bozuk');const method=v.getUint16(p+10,true),size=v.getUint32(p+20,true),nameLen=v.getUint16(p+28,true),extraLen=v.getUint16(p+30,true),commentLen=v.getUint16(p+32,true),local=v.getUint32(p+42,true);const name=new TextDecoder().decode(u.slice(p+46,p+46+nameLen));if(/\.kml$/i.test(name))candidates.push({name,method,size,local});p+=46+nameLen+extraLen+commentLen}if(!candidates.length)throw Error('KMZ içinde KML bulunamadı');candidates.sort((a,b)=>(a.name.toLowerCase()==='doc.kml'?-1:0)-(b.name.toLowerCase()==='doc.kml'?-1:0));const f=candidates[0],nl=v.getUint16(f.local+26,true),el=v.getUint16(f.local+28,true),offset=f.local+30+nl+el,compressed=u.slice(offset,offset+f.size);let bytes;if(f.method===0)bytes=compressed;else if(f.method===8){if(!('DecompressionStream'in window))throw Error('Bu tarayıcı ZIP sıkıştırmasını desteklemiyor; güncel Chrome kullan');const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream('deflate-raw'));bytes=new Uint8Array(await new Response(stream).arrayBuffer())}else throw Error('Desteklenmeyen ZIP sıkıştırma yöntemi: '+f.method);return new TextDecoder('utf-8').decode(bytes)}
-async function importFiles(arr){let incoming=[...arr].filter(f=>/\.(kmz|kml)$/i.test(f.name)),ok=0,errs=[];for(const f of incoming){try{let xml=/\.kml$/i.test(f.name)?await f.text():await extractKmlFromKmz(await f.arrayBuffer());const id=crypto.randomUUID?.()||String(Date.now()+Math.random()),parsed=parseKml(xml,f.name).map(r=>({...r,datasetId:id}));await dbPut({id,name:f.name,count:parsed.length,records:parsed,blob:f,addedAt:Date.now()});records.push(...parsed);files.push({id,name:f.name,count:parsed.length});ok++}catch(e){errs.push(f.name+': '+e.message)}}render();status(ok+' dosya kalıcı hafızaya kaydedildi. '+records.length+' konumlu kayıt bulundu.'+(errs.length?' Hatalar: '+errs.join(' | '):''),errs.length?'warn':'good')}
-$('filesBtn').onclick=()=>$('fileInput').click();$('fileInput').onchange=e=>{importFiles(e.target.files);e.target.value=''};
-$('folderBtn').onclick=async()=>{if(!window.showDirectoryPicker){$('fileInput').click();status('Bu tarayıcı klasör seçimini desteklemiyor; çoklu dosya seçimi açıldı.','warn');return}try{let dir=await window.showDirectoryPicker({mode:'read'}),found=[];async function walk(h){for await(let e of h.values()){if(e.kind==='directory')await walk(e);else if(/\.(kmz|kml)$/i.test(e.name))found.push(await e.getFile())}}await walk(dir);await importFiles(found)}catch(e){if(e.name!=='AbortError')status('Klasör okunamadı: '+e.message,'warn')}};
-const drop=document.querySelector('.drop');drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('drag')});drop.addEventListener('dragleave',()=>drop.classList.remove('drag'));drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('drag');importFiles(e.dataTransfer.files)});
-async function removeFile(id){const f=files.find(x=>x.id===id);if(!f)return;await dbDelete(id);files=files.filter(x=>x.id!==id);records=records.filter(r=>r.datasetId!==id);for(const r of [...selected])if(!records.some(x=>x.id===r))selected.delete(r);render();status('“'+f.name+'” ve içindeki kayıtlar silindi.','good')}
-$('clearBtn').onclick=async()=>{if(!files.length){status('Silinecek kayıt yok.');return}if(!confirm('Tüm KMZ dosyaları ve kayıtları bu tarayıcının hafızasından silinsin mi?'))return;await dbClear();records=[];files=[];selected.clear();render();status('Tüm yerel KMZ hafızası temizlendi.','good')};
-$('searchInput').oninput=render;
-$('gpsBtn').onclick=()=>{if(!navigator.geolocation){status('Tarayıcı konum servisini desteklemiyor.','warn');return}status('GPS konumu isteniyor…');navigator.geolocation.getCurrentPosition(p=>{gps={lat:p.coords.latitude,lon:p.coords.longitude};$('gpsPill').textContent='● GPS aktif';$('locationMetric').textContent='GPS: '+gps.lat.toFixed(5)+', '+gps.lon.toFixed(5);byDistance=true;$('sortLabel').textContent='SIRALAMA: MESAFE';render();status('Konum alındı; sahalar en yakından uzağa sıralandı.','good')},e=>status(({1:'Konum izni reddedildi.',2:'Konum belirlenemedi.',3:'Konum isteği zaman aşımına uğradı.'}[e.code]||e.message)+' HTTPS ve tarayıcı izinlerini kontrol et.','warn'),{enableHighAccuracy:true,timeout:15000,maximumAge:10000})};
-$('sortBtn').onclick=()=>{if(!gps){status('Önce konumunu al.','warn');return}byDistance=true;$('sortLabel').textContent='SIRALAMA: MESAFE';render()};
-function toggle(id,on){on?selected.add(id):selected.delete(id);render()}
-function map(lat,lon,name){const query=Number.isFinite(lat)&&Number.isFinite(lon)?`${lat},${lon}`:String(name||'').trim().replace(/\s+/g,' ');if(!query)return;window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(query),'_blank','noopener')}
-function render(){if(leafletMap&&markerLayer){markerLayer.clearLayers();records.forEach(r=>{const m=L.marker([r.lat,r.lon]).bindPopup('<b>'+esc(r.name)+'</b><br>'+r.lat.toFixed(5)+', '+r.lon.toFixed(5));m.addTo(markerLayer)});if(records.length&&!gps){const bounds=L.latLngBounds(records.map(r=>[r.lat,r.lon]));leafletMap.fitBounds(bounds,{padding:[24,24],maxZoom:13})}else if(gps){leafletMap.setView([gps.lat,gps.lon],11)}}$('fileCount').textContent=files.length;$('recordCount').textContent=records.length;$('selectedCount').textContent=selected.size;$('fileList').innerHTML=files.length?files.map(f=>'<div class="file"><span>'+esc(f.name)+'</span><em>'+f.count+' kayıt</em><button title="Dosyayı sil" onclick="removeFile(\''+f.id+'\')">Sil</button></div>').join(''):'<div class="tiny">Henüz dosya eklenmedi.</div>';let q=$('searchInput').value.toLocaleLowerCase('tr'),list=records.filter(r=>(r.name+' '+r.file+' '+Object.entries(r.fields).map(x=>x.join(' ')).join(' ')).toLocaleLowerCase('tr').includes(q));if(byDistance&&gps)list.sort((a,b)=>km(gps.lat,gps.lon,a.lat,a.lon)-km(gps.lat,gps.lon,b.lat,b.lon));$('visibleMetric').textContent=list.length+' kayıt gösteriliyor';$('recordBody').innerHTML=list.length?list.map(r=>{let d=gps?km(gps.lat,gps.lon,r.lat,r.lon):null,extra=Object.entries(r.fields).slice(0,2).map(x=>x[0]+': '+x[1]).join(' · ');return `<tr><td><input type="checkbox" ${selected.has(r.id)?'checked':''} onchange="toggle('${r.id}',this.checked)"></td><td><b>${esc(r.name)}</b><div class="tiny">${esc(extra)}</div></td><td><span class="tag">${esc(r.file)}</span></td><td>${r.lat.toFixed(5)}, ${r.lon.toFixed(5)}</td><td class="distance">${d===null?'—':d<1?Math.round(d*1000)+' m':d.toFixed(2)+' km'}</td><td><button class="rowbtn" onclick="map(${r.lat},${r.lon})">Harita ↗</button></td></tr>`}).join(''):'<tr><td colspan="6"><div class="empty">Eşleşen kayıt yok.</div></td></tr>';let chosen=records.filter(r=>selected.has(r.id));$('routeItems').innerHTML=chosen.length?chosen.map(r=>`<span class="chip">${esc(r.name)} <button onclick="toggle('${r.id}',false)">×</button></span>`).join(''):'<span class="tiny">Henüz saha seçmedin.</span>'}
-window.toggle=toggle;window.map=map;window.removeFile=removeFile;
-$('openAllBtn').onclick=()=>{let a=records.filter(r=>selected.has(r.id));if(!a.length){status('Önce saha seç.','warn');return}let origin=gps?gps.lat+','+gps.lon:a[0].lat+','+a[0].lon;if(!gps&&a.length===1){map(a[0].lat,a[0].lon);return}let dest=a[a.length-1],start=gps?0:1,wp=a.slice(start,-1).map(r=>r.lat+','+r.lon).join('|'),url='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(origin)+'&destination='+dest.lat+','+dest.lon+'&travelmode=driving';if(wp)url+='&waypoints='+encodeURIComponent(wp);window.open(url,'_blank','noopener')};
-(async()=>{try{db=await openDB();if(window.L){leafletMap=L.map('map').setView([39,35],5);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(leafletMap);markerLayer=L.layerGroup().addTo(leafletMap)}else{$('map').innerHTML='<div class="empty">Harita altyapısı yüklenemedi. İnternet bağlantısını kontrol et; kayıtların yerel listesi çalışmaya devam eder.</div>'}const saved=await dbAll();for(const item of saved){files.push({id:item.id,name:item.name,count:item.count});records.push(...(item.records||[]))}render();status(saved.length?'Kayıtlı '+saved.length+' KMZ dosyası ve '+records.length+' konum geri yüklendi.':'Hazır. KMZ dosyalarını eklediğinde bu tarayıcıya kalıcı kaydedilecek.','good')}catch(e){status('Yerel veritabanı açılamadı: '+e.message,'warn')}finally{const wait=Math.max(0,5000-(performance.now()-pageStarted));setTimeout(()=>$('loader').classList.add('hide'),wait)}})();
-</script></body></html>
+    /* Açılış ekranı */
+    #loader{position:fixed;inset:0;z-index:9999;background:radial-gradient(ellipse at 50% 38%,#203e62,#080e19 72%);display:grid;place-items:center;padding:16px;transition:opacity .65s ease,visibility .65s ease}
+    #loader.hide{opacity:0;visibility:hidden;pointer-events:none}
+    .loader-card{text-align:center;display:grid;justify-items:center;gap:15px;max-width:100%}
+    .loader-art{width:min(82vw,330px);height:190px;border-radius:26px;border:1px solid #365575;background:linear-gradient(145deg,#183553,#0d1a2b);display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:0 25px 80px #0008}
+    .loader-art:before,.loader-art:after{content:"";position:absolute;border:1px solid #4b91cb55;border-radius:50%;width:230px;height:230px}
+    .loader-art:after{width:160px;height:160px}
+    .loader-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+    .loader-symbol{z-index:1;width:82px;height:82px;border-radius:22px;background:linear-gradient(135deg,#59a0ff,#55dfc9);display:grid;place-items:center;color:#061426;font-size:38px;font-weight:900;box-shadow:0 0 42px #55baff66;overflow:hidden;border:2px solid #8bd2ff66}
+    .loader-symbol img{width:100%;height:100%;object-fit:cover;display:block}
+    .loader-name{font-size:20px;font-weight:800;letter-spacing:.5px}
+    .loader-caption{color:#91a3bb;font-size:12px}
+    .loader-bar{width:170px;height:3px;background:#263b54;border-radius:8px;overflow:hidden}
+    .loader-bar:after{content:"";display:block;height:100%;width:40%;background:#5de0d0;animation:loadmove 1.2s ease-in-out infinite alternate}
+    @keyframes loadmove{from{transform:translateX(0)}to{transform:translateX(150%)}}
+
+    #map{height:360px;min-height:240px;background:#0d1929;border-radius:14px;border:1px solid #293d56;overflow:hidden;margin-bottom:16px}
+    .leaflet-container{font:13px system-ui,-apple-system,sans-serif}
+    .drop.drag{border-color:#5de0d0;background:#142b3b}
+
+    @media(max-width:850px){
+      .shell{padding:12px}
+      .grid{grid-template-columns:1fr;gap:14px;margin-top:14px}
+      .pad,.content,.mainhead{padding:14px}
+      #map{height:270px}
+      h1{font-size:18px}
+    }
+    @media(max-width:520px){
+      .pill{display:none}
+      header{gap:8px}
+      .logo{width:40px;height:40px;border-radius:12px}
+      .actions{flex-wrap:wrap}
+      .actions .btn{flex:1 1 120px}
+      .toolbar .btn{flex:1 1 auto}
+      .stats{gap:6px}
+      .stat{padding:9px}
+      .stat b{font-size:18px}
+      #map{height:240px}
+    }
+  </style>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+</head>
+<body>
+  <div id="loader" aria-label="Duka Zayıf Akım yükleniyor">
+    <div class="loader-card">
+      <div class="loader-art">
+        <img alt="Harita topoğrafya görseli" class="loader-image" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 640 360%27%3E%3Crect width=%27640%27 height=%27360%27 fill=%27%230e2032%27/%3E%3Cg fill=%27none%27 stroke=%27%235b9ac1%27 stroke-width=%273%27 opacity=%27.65%27%3E%3Cpath d=%27M-30 80 Q100 10 210 90 T450 75 T700 80 M-30 140 Q100 70 210 150 T450 135 T700 140 M-30 210 Q100 140 210 220 T450 205 T700 210 M-30 280 Q100 210 210 290 T450 275 T700 280%27/%3E%3C/g%3E%3C/svg%3E">
+        <div class="loader-symbol">
+          <img src="./logo.png" alt="Duka Zayıf Akım Logo" onerror="this.remove();this.parentElement.textContent='⌖'">
+        </div>
+      </div>
+      <div class="loader-name">Duka Zayıf Akım</div>
+      <div class="loader-caption">Harita ve saha kütüphanesi hazırlanıyor…</div>
+      <div class="loader-bar"></div>
+    </div>
+  </div>
+
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <div class="logo">
+          <img src="./logo.png" alt="Duka Zayıf Akım Logo" onerror="this.remove();this.parentElement.textContent='⌖'">
+        </div>
+        <div>
+          <h1>Duka Zayıf Akım</h1>
+          <div class="sub">KMZ tabanlı saha bulma ve navigasyon paneli</div>
+        </div>
+      </div>
+      <span class="pill" id="gpsPill">● Konum bekleniyor</span>
+    </header>
+
+    <div class="grid">
+      <aside class="panel">
+        <div class="pad">
+          <div class="head">
+            <h2>KMZ Kütüphanesi</h2>
+            <span class="tag">DOSYA MERKEZİ</span>
+          </div>
+          <div class="tiny">Seçtiğin klasördeki veya seçtiğin tüm KMZ dosyalarındaki saha kayıtları tek listede birleştirilir.</div>
+
+          <div class="drop">
+            <div style="font-size:28px">▱</div>
+            <strong>KMZ dosyalarını içe aktar</strong>
+            <p>Klasör seçimi desteklenmiyorsa çoklu dosya seçimini kullan.</p>
+            <div class="actions">
+              <button class="btn primary" id="folderBtn">Klasör seç</button>
+              <button class="btn" id="filesBtn">Dosya seç</button>
+            </div>
+            <input id="fileInput" type="file" accept=".kmz,.kml" multiple hidden>
+          </div>
+
+          <div class="stats">
+            <div class="stat"><b id="fileCount">0</b><span>KMZ dosyası</span></div>
+            <div class="stat"><b id="recordCount">0</b><span>Konum kaydı</span></div>
+            <div class="stat"><b id="selectedCount">0</b><span>Seçili saha</span></div>
+          </div>
+
+          <div class="head" style="margin-top:20px">
+            <h2>Dosyalar</h2>
+            <button class="btn small" id="clearBtn">Temizle</button>
+          </div>
+          <div class="files" id="fileList">
+            <div class="tiny">Henüz dosya eklenmedi.</div>
+          </div>
+
+          <div class="status" id="status">Başlamak için KMZ dosyalarını seç. Dosyalar tarayıcıda işlenir.</div>
+        </div>
+      </aside>
+
+      <main class="panel">
+        <div class="mainhead">
+          <div class="head">
+            <div>
+              <h2>Saha Listesi</h2>
+              <div class="tiny">Kayıtları bul, seç ve en yakından uzağa sırala.</div>
+            </div>
+            <span class="tag" id="sortLabel">SIRALAMA: DOSYA</span>
+          </div>
+
+          <div class="toolbar">
+            <input type="search" id="searchInput" placeholder="Saha adı, dosya veya alan ara...">
+            <button class="btn" id="gpsBtn">◎ Konumumu al</button>
+            <button class="btn" id="sortBtn">↕ Mesafeye göre sırala</button>
+          </div>
+
+          <div class="metrics">
+            <span class="metric" id="locationMetric">GPS: henüz alınmadı</span>
+            <span class="metric" id="visibleMetric">0 kayıt gösteriliyor</span>
+            <span class="metric">Mesafe: kuş uçuşu</span>
+          </div>
+        </div>
+
+        <div class="content">
+          <div id="map" role="application" aria-label="Duka Zayıf Akım konum haritası"></div>
+
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Seç</th>
+                  <th>Saha / kayıt adı</th>
+                  <th>KMZ kaynağı</th>
+                  <th>Koordinat</th>
+                  <th>Mesafe</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="recordBody">
+                <tr>
+                  <td colspan="6">
+                    <div class="empty">⌖<br><b>Henüz saha verisi yok</b><div class="tiny">KMZ dosyalarını eklediğinde kayıtlar burada görünecek.</div></div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="route">
+            <div class="routehead">
+              <div>
+                <h2>Gitmek istediğim sahalar</h2>
+                <div class="tiny">Seçtiğin kayıtlar burada toplanır.</div>
+              </div>
+              <button class="btn primary small" id="openAllBtn">Seçili sahaları aç</button>
+            </div>
+            <div class="chips" id="routeItems">
+              <span class="tiny">Henüz saha seçmedin.</span>
+            </div>
+            <div class="tiny" style="margin-top:10px">Seçili noktalar Google Maps yol tarifi bağlantısında açılır. Çok sayıda durakta Google Maps sınırları olabilir.</div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <footer>Duka Zayıf Akım · Veriler bu tarayıcıda IndexedDB ile saklanır; sunucuya yüklenmez.</footer>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+    const $=id=>document.getElementById(id);
+    const pageStarted=performance.now();
+    let records=[],files=[],selected=new Set(),gps=null,byDistance=false,db,leafletMap,markerLayer;
+    const DB_NAME='duka-zayif-akim-kmz',DB_VERSION=1,STORE='datasets';
+
+    function status(t,c=''){ $('status').textContent=t;$('status').className='status '+c }
+    function esc(s){return String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))}
+    function km(a,b,c,d){const r=x=>x*Math.PI/180,R=6371,dl=r(c-a),dn=r(d-b),x=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+
+    function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'id'})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+    function dbAll(){return new Promise((resolve,reject)=>{const r=db.transaction(STORE,'readonly').objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error)})}
+    function dbPut(v){return new Promise((resolve,reject)=>{const t=db.transaction(STORE,'readwrite');t.objectStore(STORE).put(v);t.oncomplete=resolve;t.onerror=()=>reject(t.error)})}
+    function dbDelete(id){return new Promise((resolve,reject)=>{const t=db.transaction(STORE,'readwrite');t.objectStore(STORE).delete(id);t.oncomplete=resolve;t.onerror=()=>reject(t.error)})}
+    function dbClear(){return new Promise((resolve,reject)=>{const t=db.transaction(STORE,'readwrite');t.objectStore(STORE).clear();t.oncomplete=resolve;t.onerror=()=>reject(t.error)})}
+
+    function parseKml(xml,file){
+      const doc=new DOMParser().parseFromString(xml,'application/xml');
+      if(doc.querySelector('parsererror'))throw Error('KML XML okunamadı');
+      let out=[];
+      for(const pm of doc.getElementsByTagNameNS('*','Placemark')){
+        let name=pm.getElementsByTagNameNS('*','name')[0]?.textContent.trim()||'Kayıt '+(out.length+1),fields={};
+        for(const d of pm.getElementsByTagNameNS('*','Data')){let k=d.getAttribute('name'),v=d.getElementsByTagNameNS('*','value')[0]?.textContent.trim();if(k&&v)fields[k]=v}
+        for(const d of pm.getElementsByTagNameNS('*','SimpleData')){let k=d.getAttribute('name'),v=d.textContent.trim();if(k&&v)fields[k]=v}
+        let p=[...pm.getElementsByTagNameNS('*','Point')][0],co=p?.getElementsByTagNameNS('*','coordinates')[0]?.textContent.trim();
+        if(!co)continue;
+        let z=co.split(/\s+/)[0].split(','),lon=+z[0],lat=+z[1];
+        if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)continue;
+        out.push({id:crypto.randomUUID?.()||String(Date.now()+Math.random()),name,file,fields,lat,lon})
+      }
+      return out
+    }
+
+    async function extractKmlFromKmz(buffer){
+      const u=new Uint8Array(buffer),v=new DataView(buffer);
+      let eocd=-1;
+      for(let i=u.length-22;i>=Math.max(0,u.length-65558);i--){if(v.getUint32(i,true)===0x06054b50){eocd=i;break}}
+      if(eocd<0)throw Error('Geçerli ZIP/KMZ dizini bulunamadı');
+      const count=v.getUint16(eocd+10,true),cdOffset=v.getUint32(eocd+16,true);
+      let p=cdOffset,candidates=[];
+      for(let n=0;n<count;n++){
+        if(v.getUint32(p,true)!==0x02014b50)throw Error('KMZ merkez dizini bozuk');
+        const method=v.getUint16(p+10,true),size=v.getUint32(p+20,true),nameLen=v.getUint16(p+28,true),extraLen=v.getUint16(p+30,true),commentLen=v.getUint16(p+32,true),local=v.getUint32(p+42,true);
+        const name=new TextDecoder().decode(u.slice(p+46,p+46+nameLen));
+        if(/\.kml$/i.test(name))candidates.push({name,method,size,local});
+        p+=46+nameLen+extraLen+commentLen
+      }
+      if(!candidates.length)throw Error('KMZ içinde KML bulunamadı');
+      candidates.sort((a,b)=>(a.name.toLowerCase()==='doc.kml'?-1:0)-(b.name.toLowerCase()==='doc.kml'?-1:0));
+      const f=candidates[0],nl=v.getUint16(f.local+26,true),el=v.getUint16(f.local+28,true),offset=f.local+30+nl+el,compressed=u.slice(offset,offset+f.size);
+      let bytes;
+      if(f.method===0)bytes=compressed;
+      else if(f.method===8){
+        if(!('DecompressionStream'in window))throw Error('Bu tarayıcı ZIP sıkıştırmasını desteklemiyor; güncel Chrome kullan');
+        const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+        bytes=new Uint8Array(await new Response(stream).arrayBuffer())
+      }else throw Error('Desteklenmeyen ZIP sıkıştırma yöntemi: '+f.method);
+      return new TextDecoder('utf-8').decode(bytes)
+    }
+
+    async function importFiles(arr){
+      let incoming=[...arr].filter(f=>/\.(kmz|kml)$/i.test(f.name)),ok=0,errs=[];
+      for(const f of incoming){
+        try{
+          let xml=/\.kml$/i.test(f.name)?await f.text():await extractKmlFromKmz(await f.arrayBuffer());
+          const id=crypto.randomUUID?.()||String(Date.now()+Math.random()),parsed=parseKml(xml,f.name).map(r=>({...r,datasetId:id}));
+          await dbPut({id,name:f.name,count:parsed.length,records:parsed,blob:f,addedAt:Date.now()});
+          records.push(...parsed);
+          files.push({id,name:f.name,count:parsed.length});
+          ok++
+        }catch(e){errs.push(f.name+': '+e.message)}
+      }
+      render();
+      status(ok+' dosya kalıcı hafızaya kaydedildi. '+records.length+' konumlu kayıt bulundu.'+(errs.length?' Hatalar: '+errs.join(' | '):''),errs.length?'warn':'good')
+    }
+
+    $('filesBtn').onclick=()=>$('fileInput').click();
+    $('fileInput').onchange=e=>{importFiles(e.target.files);e.target.value=''};
+
+    $('folderBtn').onclick=async()=>{
+      if(!window.showDirectoryPicker){$('fileInput').click();status('Bu tarayıcı klasör seçimini desteklemiyor; çoklu dosya seçimi açıldı.','warn');return}
+      try{
+        let dir=await window.showDirectoryPicker({mode:'read'}),found=[];
+        async function walk(h){for await(let e of h.values()){if(e.kind==='directory')await walk(e);else if(/\.(kmz|kml)$/i.test(e.name))found.push(await e.getFile())}}
+        await walk(dir);
+        await importFiles(found)
+      }catch(e){if(e.name!=='AbortError')status('Klasör okunamadı: '+e.message,'warn')}
+    };
+
+    const drop=document.querySelector('.drop');
+    drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('drag')});
+    drop.addEventListener('dragleave',()=>drop.classList.remove('drag'));
+    drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('drag');importFiles(e.dataTransfer.files)});
+
+    async function removeFile(id){
+      const f=files.find(x=>x.id===id);
+      if(!f)return;
+      await dbDelete(id);
+      files=files.filter(x=>x.id!==id);
+      records=records.filter(r=>r.datasetId!==id);
+      for(const r of [...selected])if(!records.some(x=>x.id===r))selected.delete(r);
+      render();
+      status('“'+f.name+'” ve içindeki kayıtlar silindi.','good')
+    }
+
+    $('clearBtn').onclick=async()=>{
+      if(!files.length){status('Silinecek kayıt yok.');return}
+      if(!confirm('Tüm KMZ dosyaları ve kayıtları bu tarayıcının hafızasından silinsin mi?'))return;
+      await dbClear();
+      records=[];files=[];selected.clear();
+      render();
+      status('Tüm yerel KMZ hafızası temizlendi.','good')
+    };
+
+    $('searchInput').oninput=render;
+
+    $('gpsBtn').onclick=()=>{
+      if(!navigator.geolocation){status('Tarayıcı konum servisini desteklemiyor.','warn');return}
+      status('GPS konumu isteniyor…');
+      navigator.geolocation.getCurrentPosition(p=>{
+        gps={lat:p.coords.latitude,lon:p.coords.longitude};
+        $('gpsPill').textContent='● GPS aktif';
+        $('locationMetric').textContent='GPS: '+gps.lat.toFixed(5)+', '+gps.lon.toFixed(5);
+        byDistance=true;
+        $('sortLabel').textContent='SIRALAMA: MESAFE';
+        render();
+        status('Konum alındı; sahalar en yakından uzağa sıralandı.','good')
+      },e=>status(({1:'Konum izni reddedildi.',2:'Konum belirlenemedi.',3:'Konum isteği zaman aşımına uğradı.'}[e.code]||e.message)+' HTTPS ve tarayıcı izinlerini kontrol et.','warn'),{enableHighAccuracy:true,timeout:15000,maximumAge:10000})
+    };
+
+    $('sortBtn').onclick=()=>{if(!gps){status('Önce konumunu al.','warn');return}byDistance=true;$('sortLabel').textContent='SIRALAMA: MESAFE';render()};
+
+    function toggle(id,on){on?selected.add(id):selected.delete(id);render()}
+    function map(lat,lon,name){const query=Number.isFinite(lat)&&Number.isFinite(lon)?`${lat},${lon}`:String(name||'').trim().replace(/\s+/g,' ');if(!query)return;window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(query),'_blank','noopener')}
+
+    function render(){
+      if(leafletMap&&markerLayer){
+        markerLayer.clearLayers();
+        records.forEach(r=>{const m=L.marker([r.lat,r.lon]).bindPopup('<b>'+esc(r.name)+'</b><br>'+r.lat.toFixed(5)+', '+r.lon.toFixed(5));m.addTo(markerLayer)});
+        if(records.length&&!gps){const bounds=L.latLngBounds(records.map(r=>[r.lat,r.lon]));leafletMap.fitBounds(bounds,{padding:[24,24],maxZoom:13})}
+        else if(gps){leafletMap.setView([gps.lat,gps.lon],11)}
+      }
+      $('fileCount').textContent=files.length;
+      $('recordCount').textContent=records.length;
+      $('selectedCount').textContent=selected.size;
+      $('fileList').innerHTML=files.length?files.map(f=>'<div class="file"><span>'+esc(f.name)+'</span><em>'+f.count+' kayıt</em><button title="Dosyayı sil" onclick="removeFile(\''+f.id+'\')">Sil</button></div>').join(''):'<div class="tiny">Henüz dosya eklenmedi.</div>';
+
+      let q=$('searchInput').value.toLocaleLowerCase('tr'),list=records.filter(r=>(r.name+' '+r.file+' '+Object.entries(r.fields).map(x=>x.join(' ')).join(' ')).toLocaleLowerCase('tr').includes(q));
+      if(byDistance&&gps)list.sort((a,b)=>km(gps.lat,gps.lon,a.lat,a.lon)-km(gps.lat,gps.lon,b.lat,b.lon));
+
+      $('visibleMetric').textContent=list.length+' kayıt gösteriliyor';
+      $('recordBody').innerHTML=list.length?list.map(r=>{
+        let d=gps?km(gps.lat,gps.lon,r.lat,r.lon):null,extra=Object.entries(r.fields).slice(0,2).map(x=>x[0]+': '+x[1]).join(' · ');
+        return `<tr><td><input type="checkbox" ${selected.has(r.id)?'checked':''} onchange="toggle('${r.id}',this.checked)"></td><td><b>${esc(r.name)}</b><div class="tiny">${esc(extra)}</div></td><td><span class="tag">${esc(r.file)}</span></td><td>${r.lat.toFixed(5)}, ${r.lon.toFixed(5)}</td><td class="distance">${d===null?'—':d<1?Math.round(d*1000)+' m':d.toFixed(2)+' km'}</td><td><button class="rowbtn" onclick="map(${r.lat},${r.lon})">Harita ↗</button></td></tr>`
+      }).join(''):'<tr><td colspan="6"><div class="empty">Eşleşen kayıt yok.</div></td></tr>';
+
+      let chosen=records.filter(r=>selected.has(r.id));
+      $('routeItems').innerHTML=chosen.length?chosen.map(r=>`<span class="chip">${esc(r.name)} <button onclick="toggle('${r.id}',false)">×</button></span>`).join(''):'<span class="tiny">Henüz saha seçmedin.</span>'
+    }
+
+    window.toggle=toggle;window.map=map;window.removeFile=removeFile;
+
+    $('openAllBtn').onclick=()=>{
+      let a=records.filter(r=>selected.has(r.id));
+      if(!a.length){status('Önce saha seç.','warn');return}
+      let origin=gps?gps.lat+','+gps.lon:a[0].lat+','+a[0].lon;
+      if(!gps&&a.length===1){map(a[0].lat,a[0].lon);return}
+      let dest=a[a.length-1],start=gps?0:1,wp=a.slice(start,-1).map(r=>r.lat+','+r.lon).join('|'),url='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(origin)+'&destination='+dest.lat+','+dest.lon+'&travelmode=driving';
+      if(wp)url+='&waypoints='+encodeURIComponent(wp);
+      window.open(url,'_blank','noopener')
+    };
+
+    (async()=>{
+      try{
+        db=await openDB();
+        if(window.L){
+          leafletMap=L.map('map').setView([39,35],5);
+          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(leafletMap);
+          markerLayer=L.layerGroup().addTo(leafletMap)
+        }else{
+          $('map').innerHTML='<div class="empty">Harita altyapısı yüklenemedi. İnternet bağlantısını kontrol et; kayıtların yerel listesi çalışmaya devam eder.</div>'
+        }
+        const saved=await dbAll();
+        for(const item of saved){files.push({id:item.id,name:item.name,count:item.count});records.push(...(item.records||[]))}
+        render();
+        status(saved.length?'Kayıtlı '+saved.length+' KMZ dosyası ve '+records.length+' konum geri yüklendi.':'Hazır. KMZ dosyalarını eklediğinde bu tarayıcıya kalıcı kaydedilecek.','good')
+      }catch(e){
+        status('Yerel veritabanı açılamadı: '+e.message,'warn')
+      }finally{
+        const wait=Math.max(0,5000-(performance.now()-pageStarted));
+        setTimeout(()=>$('loader').classList.add('hide'),wait)
+      }
+    })();
+  </script>
+</body>
+</html>
