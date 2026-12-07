@@ -4,8 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101827">
-  <link rel="icon" type="image/png" href="./logo1.png">
-  <link rel="apple-touch-icon" href="./logo1.png">
   <title>Duka Zayıf Akım</title>
   <style>
     :root{--bg:#0b1220;--p:#142136;--line:#293b53;--txt:#edf4ff;--muted:#91a3bb;--blue:#438cff;--cyan:#5de0d0}
@@ -16,8 +14,8 @@
     header,.brand,.head,.actions,.toolbar,.metrics,.stats,.routehead{display:flex;align-items:center;justify-content:space-between;gap:12px}
     .brand{justify-content:flex-start;min-width:0}
     .brand>div{min-width:0}
-    .logo{height:44px;max-width:140px;flex:none;display:flex;align-items:center;justify-content:center;color:var(--cyan);font-size:24px;font-weight:900}
-    .logo img{max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain;display:block}
+    .logo{width:46px;height:46px;flex:none;border-radius:14px;background:linear-gradient(135deg,#4d91ff,#50d8c7);display:grid;place-items:center;color:#061426;font-size:24px;font-weight:900;overflow:hidden;border:1px solid #355070}
+    .logo img{width:100%;height:100%;object-fit:cover;display:block}
     h1{font-size:20px;margin:0;line-height:1.2}
     h2{font-size:15px;margin:0;line-height:1.25}
     .sub,.tiny{color:var(--muted);font-size:12px;line-height:1.4}
@@ -59,7 +57,7 @@
     .rowbtn{border:1px solid #36577b;background:#173453;color:#d9ebff;border-radius:8px;padding:7px 9px;cursor:pointer;white-space:nowrap}
     .route{margin-top:16px;padding:15px;background:#0f1c2d;border:1px solid #293d56;border-radius:14px}
     .chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-    .chip{background:#1a2b42;border:1px solid #314966;border-radius:99px;padding:7px 9px;font-size:12px;display:inline-flex;align-items:center;gap:6px}
+    .chip{background:#1a2b42;border:1px solid #314966;border-radius:9px;padding:7px 9px;font-size:12px;display:inline-flex;align-items:center;gap:6px}
     .chip button{border:0;background:none;color:#ff9da5;cursor:pointer;font-size:14px;padding:0 2px}
     .empty{text-align:center;padding:36px 16px;color:var(--muted)}
     footer{text-align:center;color:#6f829c;font-size:11px;padding:18px;line-height:1.5}
@@ -67,9 +65,13 @@
     /* Açılış ekranı */
     #loader{position:fixed;inset:0;z-index:9999;background:radial-gradient(ellipse at 50% 38%,#203e62,#080e19 72%);display:grid;place-items:center;padding:16px;transition:opacity .65s ease,visibility .65s ease}
     #loader.hide{opacity:0;visibility:hidden;pointer-events:none}
-    .loader-card{text-align:center;display:grid;justify-items:center;gap:16px;max-width:100%}
-    .loader-logo{width:min(70vw,220px);height:110px;display:flex;align-items:center;justify-content:center;color:var(--cyan);font-size:42px;font-weight:900}
-    .loader-logo img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;filter:drop-shadow(0 8px 24px #0008)}
+    .loader-card{text-align:center;display:grid;justify-items:center;gap:15px;max-width:100%}
+    .loader-art{width:min(82vw,330px);height:190px;border-radius:26px;border:1px solid #365575;background:linear-gradient(145deg,#183553,#0d1a2b);display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:0 25px 80px #0008}
+    .loader-art:before,.loader-art:after{content:"";position:absolute;border:1px solid #4b91cb55;border-radius:50%;width:230px;height:230px}
+    .loader-art:after{width:160px;height:160px}
+    .loader-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+    .loader-symbol{z-index:1;width:82px;height:82px;border-radius:22px;background:linear-gradient(135deg,#59a0ff,#55dfc9);display:grid;place-items:center;color:#061426;font-size:38px;font-weight:900;box-shadow:0 0 42px #55baff66;overflow:hidden;border:2px solid #8bd2ff66}
+    .loader-symbol img{width:100%;height:100%;object-fit:cover;display:block}
     .loader-name{font-size:20px;font-weight:800;letter-spacing:.5px}
     .loader-caption{color:#91a3bb;font-size:12px}
     .loader-bar{width:170px;height:3px;background:#263b54;border-radius:8px;overflow:hidden}
@@ -90,7 +92,7 @@
     @media(max-width:520px){
       .pill{display:none}
       header{gap:8px}
-      .logo{height:38px;max-width:110px}
+      .logo{width:40px;height:40px;border-radius:12px}
       .actions{flex-wrap:wrap}
       .actions .btn{flex:1 1 120px}
       .toolbar .btn{flex:1 1 auto}
@@ -105,8 +107,11 @@
 <body>
   <div id="loader" aria-label="Duka Zayıf Akım yükleniyor">
     <div class="loader-card">
-      <div class="loader-logo">
-        <img src="./logo.png" alt="Duka Zayıf Akım Logo" onerror="this.remove();this.parentElement.textContent='⌖'">
+      <div class="loader-art">
+        <img alt="Harita topoğrafya görseli" class="loader-image" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 640 360%27%3E%3Crect width=%27640%27 height=%27360%27 fill=%27%230e2032%27/%3E%3Cg fill=%27none%27 stroke=%27%235b9ac1%27 stroke-width=%273%27 opacity=%27.65%27%3E%3Cpath d=%27M-30 80 Q100 10 210 90 T450 75 T700 80 M-30 140 Q100 70 210 150 T450 135 T700 140 M-30 210 Q100 140 210 220 T450 205 T700 210 M-30 280 Q100 210 210 290 T450 275 T700 280%27/%3E%3C/g%3E%3C/svg%3E">
+        <div class="loader-symbol">
+          <img src="./logo.png" alt="Duka Zayıf Akım Logo" onerror="this.remove();this.parentElement.textContent='⌖'">
+        </div>
       </div>
       <div class="loader-name">Duka Zayıf Akım</div>
       <div class="loader-caption">Harita ve saha kütüphanesi hazırlanıyor…</div>
@@ -240,12 +245,6 @@
     const pageStarted=performance.now();
     let records=[],files=[],selected=new Set(),gps=null,byDistance=false,db,leafletMap,markerLayer;
     const DB_NAME='duka-zayif-akim-kmz',DB_VERSION=1,STORE='datasets';
-
-    function hideLoader(){
-      const elapsed=performance.now()-pageStarted;
-      const remaining=Math.max(0,800-elapsed);
-      setTimeout(()=>{$('loader').classList.add('hide')},remaining);
-    }
 
     function status(t,c=''){ $('status').textContent=t;$('status').className='status '+c }
     function esc(s){return String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))}
@@ -386,7 +385,7 @@
       $('fileCount').textContent=files.length;
       $('recordCount').textContent=records.length;
       $('selectedCount').textContent=selected.size;
-      $('fileList').innerHTML=files.length?files.map(f=>'<div class="file"><span>'+esc(f.name)+'</span><em>'+f.count+' kayıt</em><button title="Dosyayı sil" onclick="removeFile(''+f.id+'')">Sil</button></div>').join(''):'<div class="tiny">Henüz dosya eklenmedi.</div>';
+      $('fileList').innerHTML=files.length?files.map(f=>'<div class="file"><span>'+esc(f.name)+'</span><em>'+f.count+' kayıt</em><button title="Dosyayı sil" onclick="removeFile(\''+f.id+'\')">Sil</button></div>').join(''):'<div class="tiny">Henüz dosya eklenmedi.</div>';
 
       let q=$('searchInput').value.toLocaleLowerCase('tr'),list=records.filter(r=>(r.name+' '+r.file+' '+Object.entries(r.fields).map(x=>x.join(' ')).join(' ')).toLocaleLowerCase('tr').includes(q));
       if(byDistance&&gps)list.sort((a,b)=>km(gps.lat,gps.lon,a.lat,a.lon)-km(gps.lat,gps.lon,b.lat,b.lon));
@@ -430,7 +429,8 @@
       }catch(e){
         status('Yerel veritabanı açılamadı: '+e.message,'warn')
       }finally{
-        hideLoader();
+        const wait=Math.max(0,5000-(performance.now()-pageStarted));
+        setTimeout(()=>$('loader').classList.add('hide'),wait)
       }
     })();
   </script>
