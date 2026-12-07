@@ -241,6 +241,12 @@
     let records=[],files=[],selected=new Set(),gps=null,byDistance=false,db,leafletMap,markerLayer;
     const DB_NAME='duka-zayif-akim-kmz',DB_VERSION=1,STORE='datasets';
 
+    function hideLoader(){
+      const elapsed=performance.now()-pageStarted;
+      const remaining=Math.max(0,800-elapsed);
+      setTimeout(()=>{$('loader').classList.add('hide')},remaining);
+    }
+
     function status(t,c=''){ $('status').textContent=t;$('status').className='status '+c }
     function esc(s){return String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))}
     function km(a,b,c,d){const r=x=>x*Math.PI/180,R=6371,dl=r(c-a),dn=r(d-b),x=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
@@ -424,8 +430,7 @@
       }catch(e){
         status('Yerel veritabanı açılamadı: '+e.message,'warn')
       }finally{
-        const wait=Math.max(0,5000-(performance.now()-pageStarted));
-        setTimeout(()=>$('loader').classList.add('hide'),wait)
+        hideLoader();
       }
     })();
   </script>
