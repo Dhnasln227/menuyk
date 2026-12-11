@@ -746,7 +746,19 @@
     }
     .modal-textarea:focus { border-color: var(--primary-bright); }
 
-    .mobile-sheet-toggle { display: none; }
+    .mobile-sheet-toggle { display: none; touch-action: none; }
+
+    /* Açılış ekranı */
+    .app-loader { position:fixed; inset:0; z-index:99999; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:28px; background:radial-gradient(ellipse at 50% 42%,#111d32 0%,#080e1b 42%,#04070e 100%); opacity:1; visibility:visible; transition:opacity .55s ease,visibility .55s ease; }
+    .app-loader.is-hidden { opacity:0; visibility:hidden; pointer-events:none; }
+    .loader-logo { width:min(58vw,260px); max-height:180px; object-fit:contain; filter:drop-shadow(0 12px 35px rgba(34,211,238,.12)); animation:logoReveal 1s cubic-bezier(.2,.8,.2,1) both; }
+    .loader-caption { position:absolute; bottom:max(42px,env(safe-area-inset-bottom)); min-height:28px; color:#dbeafe; font-size:13px; font-weight:500; letter-spacing:.32em; text-transform:uppercase; text-align:center; text-shadow:0 0 22px rgba(96,165,250,.35); }
+    .loader-caption span { display:inline-block; animation:captionIn .65s ease both; }
+    .loader-caption.changing span { animation:captionOut .35s ease both; }
+    @keyframes logoReveal { from { opacity:0; transform:translateY(12px) scale(.97); } to { opacity:1; transform:translateY(0) scale(1); } }
+    @keyframes captionIn { from { opacity:0; transform:translateY(9px); filter:blur(5px); } to { opacity:1; transform:translateY(0); filter:blur(0); } }
+    @keyframes captionOut { to { opacity:0; transform:translateY(-7px); filter:blur(4px); } }
+    @media (prefers-reduced-motion:reduce) { .app-loader *, .loader-caption span { animation-duration:.01ms !important; } }
 
     @media (max-width: 900px) {
       .shell {
@@ -794,6 +806,10 @@
   </style>
 </head>
 <body>
+  <div class="app-loader" id="appLoader" aria-label="Sayfa yükleniyor">
+    <img class="loader-logo" src="./logo1.png" alt="Logo">
+    <div class="loader-caption" id="loaderCaption"><span>Duhan Aslan</span></div>
+  </div>
   <div class="shell">
     <!-- SOL KOMUTA MERKEZİ -->
     <aside class="sidebar" id="sidebar">
@@ -983,6 +999,9 @@
     let routeOrder = loadArr(STORE_ROUTE);
     let routeSet = new Set(routeOrder);
     let visitedSet = new Set(loadArr(STORE_VISITED));
+    // Önceden gidilmiş durakları eski oturum/rotalardan da temizle.
+    routeOrder = routeOrder.filter(id => !visitedSet.has(id));
+    routeSet = new Set(routeOrder);
     let visitedDates = loadObj(STORE_DATES);
     let notesMap = loadObj(STORE_NOTES);
 
@@ -1191,6 +1210,7 @@
     function toggleRoute(id, force) {
       const next = typeof force === 'boolean' ? force : !routeSet.has(id);
       if (next) {
+        if (visitedSet.has(id)) return;
         if (!routeSet.has(id)) { routeSet.add(id); routeOrder.push(id); }
       } else {
         routeSet.delete(id);
@@ -1204,6 +1224,9 @@
       const next = typeof force === 'boolean' ? force : !visitedSet.has(id);
       if (next) {
         visitedSet.add(id);
+        // Gidildi işaretlenen saha akıllı rotadan otomatik çıkarılır.
+        routeSet.delete(id);
+        routeOrder = routeOrder.filter(x => x !== id);
         visitedDates[id] = new Date().toLocaleString('tr-TR', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
       } else {
         visitedSet.delete(id);
@@ -1293,7 +1316,7 @@
 
     function render() {
       const visible = getVisibleRecords();
-      const routeStops = routeOrder.map(id => records.find(r => r.id === id)).filter(Boolean);
+      const routeStops = routeOrder.filter(id => !visitedSet.has(id)).map(id => records.find(r => r.id === id)).filter(Boolean);
       const doneCount = records.filter(r => visitedSet.has(r.id)).length;
       const notedCount = records.filter(r => !!getNoteObj(r.id)).length;
 
@@ -1500,6 +1523,7 @@
     function switchTab(tabName) {
       document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tabName));
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + tabName));
+      setTimeout(() => { if (map) map.invalidateSize({ pan:false }); }, 360);
     }
 
     function startLiveGps() {
@@ -1557,10 +1581,28 @@
       btn.onclick = () => {
         switchTab(btn.dataset.tab);
         if (window.innerWidth <= 900) $('sidebar').classList.remove('collapsed');
+        setTimeout(() => { if (map) map.invalidateSize({ pan:false }); }, 360);
       };
     });
 
-    $('sheetToggle').onclick = () => $('sidebar').classList.toggle('collapsed');
+    // Mobil panel tutamacı: sürükleme yönüne göre aç/kapat.
+    const sheetHandle = $('sheetToggle');
+    const sidebar = $('sidebar');
+    let sheetPointerStartY = null;
+    sheetHandle.addEventListener('pointerdown', e => {
+      sheetPointerStartY = e.clientY;
+      try { sheetHandle.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+    sheetHandle.addEventListener('pointerup', e => {
+      if (sheetPointerStartY === null) return;
+      const delta = e.clientY - sheetPointerStartY;
+      sheetPointerStartY = null;
+      if (Math.abs(delta) > 24) sidebar.classList.toggle('collapsed', delta > 0);
+      else sidebar.classList.toggle('collapsed');
+      setTimeout(() => { if (map) map.invalidateSize({ pan:false }); }, 360);
+    });
+    sheetHandle.addEventListener('pointercancel', () => { sheetPointerStartY = null; });
+    window.addEventListener('resize', () => setTimeout(() => { if (map) map.invalidateSize({ pan:false }); }, 180));
     $('searchInput').oninput = render;
 
     $('sortDistBtn').onclick = () => {
@@ -1736,7 +1778,31 @@ ${tag}` : tag;
       markerLayer = L.layerGroup().addTo(map);
       userLayer = L.layerGroup().addTo(map);
       await initDatabase();
+      // Panel/harita ölçüleri değiştiğinde Leaflet haritasını yeniden ölç.
+      if (window.ResizeObserver) {
+        const mapResizeObserver = new ResizeObserver(() => { if (map) map.invalidateSize({ pan:false }); });
+        mapResizeObserver.observe($('mapStage'));
+        mapResizeObserver.observe($('sidebar'));
+      }
+      setTimeout(() => { if (map) map.invalidateSize({ pan:false }); }, 100);
     })();
+
+    // Toplam 3 saniye: isim görünür, son bölümde metin animasyonla değiştirilir.
+    window.addEventListener('load', () => {
+      const loader = $('appLoader');
+      const caption = $('loaderCaption');
+      setTimeout(() => {
+        caption.classList.add('changing');
+        setTimeout(() => {
+          caption.innerHTML = '<span>Sayfa açılıyor</span>';
+          caption.classList.remove('changing');
+        }, 350);
+      }, 2200);
+      setTimeout(() => {
+        loader.classList.add('is-hidden');
+        setTimeout(() => loader.remove(), 650);
+      }, 3000);
+    }, { once:true });
   </script>
 </body>
 </html>
