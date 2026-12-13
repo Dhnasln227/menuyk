@@ -989,6 +989,15 @@
     const STORE_NOTES = 'duka_v3_notes';
     const STORE_CUSTOM_KMZ = 'duka_v3_custom_kmz';
 
+    // 138 NOKTA katmanını farklı alfabelerdeki benzer harflerle yazılsa da tanı.
+    function isRemoved138Layer(name) {
+      const normalized = String(name || '').toLocaleUpperCase('tr')
+        .replace(/[ΝИ]/g, 'N').replace(/[ΟО]/g, 'O').replace(/[ΚК]/g, 'K')
+        .replace(/[ΤТ]/g, 'T').replace(/[ΑА]/g, 'A').replace(/[ΖЗ]/g, 'Z')
+        .replace(/[^A-Z0-9]/g, '');
+      return normalized.includes('138') && normalized.includes('NOKTA') && normalized.includes('KMZ');
+    }
+
     let records = [];
     let kmzSources = [];
     let routeOrder = loadArr(STORE_ROUTE);
@@ -1166,7 +1175,11 @@
         }
       }
 
-      const customList = loadArr(STORE_CUSTOM_KMZ).filter(c => c && c.name !== "138 NOKTA.kmz");
+      const customList = loadArr(STORE_CUSTOM_KMZ).filter(c => c && !isRemoved138Layer(c.name));
+      // Eski tarayıcı kaydındaki 138 NOKTA kopyasını da kalıcı olarak temizle.
+      try { localStorage.setItem(STORE_CUSTOM_KMZ, JSON.stringify(customList)); } catch (_) {}
+      records = records.filter(r => !isRemoved138Layer(r.file));
+      kmzSources = kmzSources.filter(k => !isRemoved138Layer(k.name));
       for (const c of customList) {
         if (c && c.name && Array.isArray(c.records)) {
           records = records.filter(r => r.file !== c.name);
