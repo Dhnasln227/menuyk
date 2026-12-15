@@ -749,9 +749,9 @@
     .mobile-sheet-toggle { display: none; touch-action: none; }
 
     /* Açılış ekranı */
-    .app-loader { position:fixed; inset:0; z-index:99999; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:28px; background:radial-gradient(ellipse at 50% 42%,#111d32 0%,#080e1b 42%,#04070e 100%); opacity:1; visibility:visible; transition:opacity .55s ease,visibility .55s ease; }
+    .app-loader { position:fixed; inset:0; z-index:99999; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:28px; background:#000000; background-color:#000000; background-image:none; opacity:1; visibility:visible; transition:opacity .55s ease,visibility .55s ease; }
     .app-loader.is-hidden { opacity:0; visibility:hidden; pointer-events:none; }
-    .loader-logo { width:min(58vw,260px); max-height:180px; object-fit:contain; filter:drop-shadow(0 12px 35px rgba(34,211,238,.12)); animation:logoReveal 1s cubic-bezier(.2,.8,.2,1) both; }
+    .loader-logo { width:min(58vw,260px); max-height:180px; object-fit:contain; filter:none; animation:logoReveal 1s cubic-bezier(.2,.8,.2,1) both; }
     .loader-caption { position:absolute; bottom:max(42px,env(safe-area-inset-bottom)); min-height:28px; color:#dbeafe; font-size:13px; font-weight:500; letter-spacing:.32em; text-transform:uppercase; text-align:center; text-shadow:0 0 22px rgba(96,165,250,.35); }
     .loader-caption span { display:inline-block; animation:captionIn .65s ease both; }
     .loader-caption.changing span { animation:captionOut .35s ease both; }
@@ -803,11 +803,29 @@
         align-items: flex-start;
       }
     }
+
+    .cloud-auth-overlay{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:#050608;color:#f8fafc;font-family:inherit}
+    .cloud-auth-card{width:min(100%,390px);padding:28px;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:#101318;box-shadow:0 24px 80px rgba(0,0,0,.55)}
+    .cloud-auth-card h2{margin:0 0 8px;font-size:21px}.cloud-auth-card p{margin:0 0 22px;color:#94a3b8;font-size:13px;line-height:1.6}
+    .cloud-auth-card input{box-sizing:border-box;width:100%;padding:14px 15px;border:1px solid #303846;border-radius:12px;background:#090c10;color:#fff;font:inherit;outline:none}
+    .cloud-auth-card button{width:100%;margin-top:12px;padding:13px;border:0;border-radius:12px;background:#10b981;color:#03130d;font-weight:800;font:inherit;cursor:pointer}
+    .cloud-auth-error{min-height:18px;margin-top:12px;color:#fda4af;font-size:12px;line-height:1.5}.cloud-sync-indicator{position:fixed;z-index:9998;right:12px;top:12px;padding:6px 10px;border:1px solid rgba(255,255,255,.12);border-radius:20px;background:rgba(8,12,16,.82);color:#a7f3d0;font-size:10px;backdrop-filter:blur(12px);pointer-events:none}
   </style>
 </head>
 <body>
+  <div class="cloud-auth-overlay" id="cloudAuthOverlay">
+    <form class="cloud-auth-card" id="cloudLoginForm">
+      <div style="font-size:11px;letter-spacing:2px;color:#34d399;font-weight:800;margin-bottom:12px">DUKA • ONLINE SİSTEM</div>
+      <h2>Ortak ekip girişi</h2>
+      <p>Devam etmek için ekip tarafından kullanılan ortak şifreyi girin. Veriler tüm cihazlarda ortak olarak saklanır.</p>
+      <input id="cloudPassword" type="password" autocomplete="current-password" placeholder="Ortak şifre" required>
+      <button id="cloudLoginButton" type="submit">Güvenli giriş yap</button>
+      <div class="cloud-auth-error" id="cloudAuthError"></div>
+    </form>
+  </div>
+  <div class="cloud-sync-indicator" id="cloudSyncIndicator" style="display:none">☁ Bağlanıyor</div>
   <div class="app-loader" id="appLoader" aria-label="Sayfa yükleniyor">
-    <img class="loader-logo" src="./logo1.png" alt="Logo">
+    <img class="loader-logo" src="./logo1.gif" alt="Logo">
     <div class="loader-caption" id="loaderCaption"><span>Duhan Aslan</span></div>
   </div>
   <div class="shell">
@@ -862,6 +880,15 @@
             <button type="button" class="chip" data-filter="VISITED">✅ Gidildi</button>
             <button type="button" class="chip" data-filter="ROUTE">📌 Rotada</button>
             <button type="button" class="chip" data-filter="NOTED">📝 Notlu (<span id="notedCntBadge">0</span>)</button>
+          </div>
+
+          <div class="chips-scroll" id="categoryChips" style="margin-top:8px">
+            <button type="button" class="chip active" data-category="ALL">Tüm Gruplar</button>
+            <button type="button" class="chip" data-category="TEAM1">1. Ekip</button>
+            <button type="button" class="chip" data-category="TEAM2">2. Ekip</button>
+            <button type="button" class="chip" data-category="REMOTE">Uzak Saha</button>
+            <button type="button" class="chip" data-category="PTS">PTS Noktaları</button>
+            <button type="button" class="chip" data-category="OTHER">Diğer Noktalar</button>
           </div>
 
           <div class="site-list" id="siteList"></div>
@@ -972,7 +999,24 @@
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
+    // Supabase projenizin Project URL ve anon/public key bilgilerini buraya girin.
+    // Bu anahtar gizli servis anahtarı değildir; veritabanı erişimi RLS politikalarıyla korunur.
+    const SUPABASE_URL = 'https://whklrphamskniykfgzdf.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_2wy3k3N6x3ZxoUEETdy67w_0YB1NjkG';
+    const CLOUD_STATE_TABLE = 'duka_app_state';
+    let cloudClient = null;
+    let cloudReady = false;
+    let cloudApplyingRemote = false;
+    let cloudSaveTimer = null;
+    let lastCloudSnapshot = '';
+    const cloudIndicator = (message, color) => {
+      const el = document.getElementById('cloudSyncIndicator');
+      if (!el) return;
+      el.style.display = 'block'; el.textContent = message;
+      el.style.color = color || '#a7f3d0';
+    };
     const $ = id => document.getElementById(id);
 
     const BUNDLED_KMZ_DATA = [
@@ -1011,6 +1055,7 @@
 
     let activeKmzFilter = 'ALL';
     let activeChipFilter = 'ALL';
+    let activeCategoryFilter = 'ALL';
     let sortByDist = false;
     let showRouteLine = true;
     let gps = null;
@@ -1049,6 +1094,53 @@
     function loadObj(k) {
       try { const v = JSON.parse(localStorage.getItem(k)); return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {}; } catch (_) { return {}; }
     }
+    function getCloudState() {
+      return {
+        routeOrder,
+        visited: [...visitedSet],
+        visitedDates,
+        notesMap,
+        customKmz: loadArr(STORE_CUSTOM_KMZ).filter(c => c && !isRemoved138Layer(c.name))
+      };
+    }
+    function applyCloudState(data, persistLocal = true) {
+      if (!data || typeof data !== 'object') return;
+      cloudApplyingRemote = true;
+      if (Array.isArray(data.routeOrder)) routeOrder = data.routeOrder;
+      if (Array.isArray(data.visited)) visitedSet = new Set(data.visited);
+      if (data.visitedDates && typeof data.visitedDates === 'object') visitedDates = data.visitedDates;
+      if (data.notesMap && typeof data.notesMap === 'object') notesMap = data.notesMap;
+      if (Array.isArray(data.customKmz)) {
+        const clean = data.customKmz.filter(c => c && c.name && Array.isArray(c.records) && !isRemoved138Layer(c.name));
+        try { localStorage.setItem(STORE_CUSTOM_KMZ, JSON.stringify(clean)); } catch (_) {}
+      }
+      routeOrder = routeOrder.filter(id => !visitedSet.has(id));
+      routeSet = new Set(routeOrder);
+      if (persistLocal) {
+        try {
+          localStorage.setItem(STORE_ROUTE, JSON.stringify(routeOrder));
+          localStorage.setItem(STORE_VISITED, JSON.stringify([...visitedSet]));
+          localStorage.setItem(STORE_DATES, JSON.stringify(visitedDates));
+          localStorage.setItem(STORE_NOTES, JSON.stringify(notesMap));
+        } catch (_) {}
+      }
+      cloudApplyingRemote = false;
+    }
+    async function pushCloudState() {
+      if (!cloudReady || cloudApplyingRemote || !cloudClient) return;
+      const data = getCloudState();
+      const snapshot = JSON.stringify(data);
+      if (snapshot === lastCloudSnapshot) return;
+      cloudIndicator('☁ Senkronize ediliyor…', '#fbbf24');
+      const { error } = await cloudClient.from(CLOUD_STATE_TABLE).upsert({ id: 1, data, updated_at: new Date().toISOString() }, { onConflict: 'id' });
+      if (error) {
+        console.error('Bulut kayıt hatası:', error);
+        cloudIndicator('⚠ Senkronizasyon hatası', '#fda4af');
+        return;
+      }
+      lastCloudSnapshot = snapshot;
+      cloudIndicator('☁ Tüm cihazlarla senkron', '#a7f3d0');
+    }
     function saveAll() {
       try {
         localStorage.setItem(STORE_ROUTE, JSON.stringify(routeOrder));
@@ -1056,6 +1148,81 @@
         localStorage.setItem(STORE_DATES, JSON.stringify(visitedDates));
         localStorage.setItem(STORE_NOTES, JSON.stringify(notesMap));
       } catch (_) {}
+      if (cloudReady && !cloudApplyingRemote) {
+        clearTimeout(cloudSaveTimer);
+        cloudSaveTimer = setTimeout(() => pushCloudState(), 350);
+      }
+    }
+    async function loadCloudState() {
+      const { data, error } = await cloudClient.from(CLOUD_STATE_TABLE).select('data').eq('id', 1).maybeSingle();
+      if (error) throw error;
+      if (data && data.data) {
+        applyCloudState(data.data);
+        lastCloudSnapshot = JSON.stringify(getCloudState());
+      } else {
+        // İlk kurulum: bu cihazdaki mevcut kayıtlar başlangıç verisi olarak buluta aktarılır.
+        lastCloudSnapshot = '';
+        await pushCloudState();
+      }
+    }
+    function subscribeCloudChanges() {
+      cloudClient.channel('duka-shared-state')
+        .on('postgres_changes', { event: '*', schema: 'public', table: CLOUD_STATE_TABLE, filter: 'id=eq.1' }, payload => {
+          const incoming = payload.new && payload.new.data;
+          if (!incoming) return;
+          const snapshot = JSON.stringify(incoming);
+          if (snapshot === lastCloudSnapshot) return;
+          applyCloudState(incoming);
+          lastCloudSnapshot = JSON.stringify(getCloudState());
+          if (typeof render === 'function' && records.length) render();
+          cloudIndicator('☁ Diğer cihazdan güncellendi', '#a7f3d0');
+        })
+        .subscribe(status => {
+          if (status === 'SUBSCRIBED') cloudIndicator('☁ Canlı senkronizasyon açık', '#a7f3d0');
+          else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') cloudIndicator('⚠ Canlı bağlantı kesildi', '#fda4af');
+        });
+    }
+    async function authenticateAndLoadCloud() {
+      const overlay = $('cloudAuthOverlay');
+      const form = $('cloudLoginForm');
+      const errorBox = $('cloudAuthError');
+      if (!window.supabase || SUPABASE_URL.includes('BURAYA') || SUPABASE_ANON_KEY.includes('BURAYA')) {
+        errorBox.textContent = 'Supabase kurulumu henüz tamamlanmadı. Önce proje URL ve anon key bilgileri index.html dosyasına eklenmeli.';
+        return false;
+      }
+      cloudClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      const { data: sessionData } = await cloudClient.auth.getSession();
+      if (!sessionData.session) {
+        await new Promise(resolve => {
+          form.onsubmit = async e => {
+            e.preventDefault();
+            const btn = $('cloudLoginButton'); btn.disabled = true; btn.textContent = 'Kontrol ediliyor…';
+            errorBox.textContent = '';
+            // Tek ortak hesap Supabase Dashboard üzerinden oluşturulur; e-posta kod içinde tutulmaz.
+            const sharedEmail = 'ekip@duka.com';
+            const { error } = await cloudClient.auth.signInWithPassword({ email: sharedEmail, password: $('cloudPassword').value });
+            if (error) {
+              errorBox.textContent = 'Giriş yapılamadı. Şifreyi kontrol edin.';
+              btn.disabled = false; btn.textContent = 'Güvenli giriş yap';
+              return;
+            }
+            resolve();
+          };
+        });
+      }
+      try {
+        try { cloudIndicator('☁ Bulut verileri yükleniyor…'); } catch (_) {}
+        cloudReady = true;
+        await loadCloudState();
+        subscribeCloudChanges();
+        overlay.remove();
+        return true;
+      } catch (err) {
+        console.error(err);
+        errorBox.textContent = 'Bulut verilerine erişilemedi. Supabase SQL ve erişim politikalarını kontrol edin.';
+        cloudIndicator('⚠ Bulut bağlantı hatası', '#fda4af');
+        return false;
+      }
     }
 
     // HTML & Attribute içinde tırnak/özel karakter kaynaklı kırılmayı tamamen önleyen güvenli kaçış
@@ -1194,10 +1361,20 @@
       $('statusMsg').textContent = `${kmzSources.length} KMZ katmanı ve toplam ${records.length} saha noktası aktif.`;
     }
 
+    function getPointCategory(name) {
+      const n = String(name || '').trim().toUpperCase();
+      if (['605','612','594','592','609','593','604'].includes(n)) return 'TEAM1';
+      if (['616','599','597','590','591','598','601'].includes(n)) return 'TEAM2';
+      if (n === '611') return 'REMOTE';
+      if (['PTS-1','PTS-2','PTS-3'].includes(n)) return 'PTS';
+      return 'OTHER';
+    }
+
     function getVisibleRecords() {
       const q = $('searchInput').value.toLocaleLowerCase('tr').trim();
       const list = records.filter(r => {
         if (activeKmzFilter !== 'ALL' && r.file !== activeKmzFilter) return false;
+        if (activeCategoryFilter !== 'ALL' && getPointCategory(r.name) !== activeCategoryFilter) return false;
         if (activeChipFilter === 'VISITED' && !visitedSet.has(r.id)) return false;
         if (activeChipFilter === 'UNVISITED' && visitedSet.has(r.id)) return false;
         if (activeChipFilter === 'ROUTE' && !routeSet.has(r.id)) return false;
@@ -1629,6 +1806,15 @@
       };
     });
 
+    document.querySelectorAll('#categoryChips .chip').forEach(ch => {
+      ch.onclick = () => {
+        document.querySelectorAll('#categoryChips .chip').forEach(x => x.classList.remove('active'));
+        ch.classList.add('active');
+        activeCategoryFilter = ch.dataset.category;
+        render();
+      };
+    });
+
     $('gpsBtn').onclick = startLiveGps;
     $('myLocBtn').onclick = () => {
       if (gps && map) {
@@ -1705,6 +1891,7 @@
         }
       }
       try { localStorage.setItem(STORE_CUSTOM_KMZ, JSON.stringify(savedCustom)); } catch (_) {}
+      saveAll();
       render();
       fitAllMarkers();
       e.target.value = '';
@@ -1779,6 +1966,8 @@ ${tag}` : tag;
 
     // Harita & Veri Başlatma
     (async () => {
+      const authenticated = await authenticateAndLoadCloud();
+      if (!authenticated) return;
       map = L.map('map', { zoomControl: true }).setView([37.0662, 37.3833], 11);
       const cfg = MAP_THEMES[tileMode];
       tileLayer = L.tileLayer(cfg.url, { maxZoom: 19, attribution: cfg.attr }).addTo(map);
