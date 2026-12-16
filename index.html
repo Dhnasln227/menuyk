@@ -601,7 +601,7 @@
 
     .map-floating-bar {
       position: absolute;
-      top: 14px;
+      top: 58px;
       right: 14px;
       z-index: 550;
       display: flex;
@@ -802,6 +802,13 @@
         flex-direction: column;
         align-items: flex-start;
       }
+      .map-floating-bar {
+        top: max(58px, calc(env(safe-area-inset-top) + 48px));
+        right: 10px;
+        max-width: calc(100% - 20px);
+        gap: 6px;
+      }
+      .float-btn { padding: 8px 10px; font-size: 11px; }
     }
 
     .cloud-auth-overlay{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:#050608;color:#f8fafc;font-family:inherit}
@@ -884,11 +891,9 @@
 
           <div class="chips-scroll" id="categoryChips" style="margin-top:8px">
             <button type="button" class="chip active" data-category="ALL">Tüm Gruplar</button>
-            <button type="button" class="chip" data-category="TEAM1">1. Ekip</button>
-            <button type="button" class="chip" data-category="TEAM2">2. Ekip</button>
-            <button type="button" class="chip" data-category="REMOTE">Uzak Saha</button>
+            <button type="button" class="chip" data-category="TEAM1">1. Ekip · Tuncay - Duhan</button>
+            <button type="button" class="chip" data-category="TEAM2">2. Ekip · Samet - Mustafa</button>
             <button type="button" class="chip" data-category="PTS">PTS Noktaları</button>
-            <button type="button" class="chip" data-category="OTHER">Diğer Noktalar</button>
           </div>
 
           <div class="site-list" id="siteList"></div>
@@ -979,11 +984,11 @@
       </div>
 
       <div class="quick-tags">
-        <button type="button" class="q-tag" data-tag="⚡ Enerji / Pano sorunu var">+ Enerji Sorunu</button>
-        <button type="button" class="q-tag" data-tag="🎥 Kamera / Açı ayarı gerekli">+ Kamera Ayarı</button>
-        <button type="button" class="q-tag" data-tag="🔌 Fiber / Patch kablo eksik">+ Kablo Eksik</button>
-        <button type="button" class="q-tag" data-tag="🔒 Kilit / Erişim izni gerekli">+ Erişim İzni</button>
-        <button type="button" class="q-tag" data-tag="✅ Sorunsuz teslim edildi">+ Sorunsuz Teslim</button>
+        <button type="button" class="q-tag" data-tag="⚡ Enerji sorunu">+ Enerji sorunu</button>
+        <button type="button" class="q-tag" data-tag="🎥 Kamera açı ayarı">+ Kamera açı ayarı</button>
+        <button type="button" class="q-tag" data-tag="🔀 Switch IP yapılandırma hatası">+ Switch IP yapılandırma hatası</button>
+        <button type="button" class="q-tag" data-tag="📷 Kamera IP yapılandırma hatası">+ Kamera IP yapılandırma hatası</button>
+        <button type="button" class="q-tag" data-tag="🧵 Saha fiber hatası">+ Saha fiber hatası</button>
       </div>
 
       <textarea class="modal-textarea" id="noteInput" placeholder="Bu saha için arıza, malzeme, direk numarası veya saha notunuzu yazın..."></textarea>
@@ -1361,13 +1366,14 @@
       $('statusMsg').textContent = `${kmzSources.length} KMZ katmanı ve toplam ${records.length} saha noktası aktif.`;
     }
 
+    // JSON yedeğindeki gidilmiş sahalar gruplandırma dışında tutuldu.
+    // Kalan sahalar koordinat yakınlığına göre iki kümeye ayrıldı.
     function getPointCategory(name) {
       const n = String(name || '').trim().toUpperCase();
-      if (['605','612','594','592','609','593','604'].includes(n)) return 'TEAM1';
-      if (['616','599','597','590','591','598','601'].includes(n)) return 'TEAM2';
-      if (n === '611') return 'REMOTE';
       if (['PTS-1','PTS-2','PTS-3'].includes(n)) return 'PTS';
-      return 'OTHER';
+      if (['612','605','601','598'].includes(n)) return 'TEAM1';
+      if (['616','599','597','591','590'].includes(n)) return 'TEAM2';
+      return 'VISITED';
     }
 
     function getVisibleRecords() {
