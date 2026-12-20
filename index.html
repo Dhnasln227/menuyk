@@ -817,6 +817,60 @@
     .cloud-auth-card input{box-sizing:border-box;width:100%;padding:14px 15px;border:1px solid #303846;border-radius:12px;background:#090c10;color:#fff;font:inherit;outline:none}
     .cloud-auth-card button{width:100%;margin-top:12px;padding:13px;border:0;border-radius:12px;background:#10b981;color:#03130d;font-weight:800;font:inherit;cursor:pointer}
     .cloud-auth-error{min-height:18px;margin-top:12px;color:#fda4af;font-size:12px;line-height:1.5}.cloud-sync-indicator{position:fixed;z-index:9998;right:12px;top:12px;padding:6px 10px;border:1px solid rgba(255,255,255,.12);border-radius:20px;background:rgba(8,12,16,.82);color:#a7f3d0;font-size:10px;backdrop-filter:blur(12px);pointer-events:none}
+  
+/* Material You / Material 3 Expressive refresh */
+:root{
+ --bg-void:#111318;--bg-panel:#1b1c20;--bg-card:#25262b;--bg-card-hover:#303137;
+ --border:rgba(225,220,238,.10);--border-glow:#b9b4f8;
+ --text-main:#f1eff7;--text-dim:#b8b5c2;--primary:#c6c1ff;--primary-bright:#d9d5ff;
+ --cyan:#a8d8f0;--emerald:#b7e4c7;--emerald-light:#a9dfbd;--amber:#f3c878;--rose:#ffb4ab;
+ --radius-lg:28px;--radius-md:20px;--radius-sm:14px;
+}
+html,body{background:var(--bg-void);font-family:Roboto,"Google Sans",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.005em}
+.shell{grid-template-columns:minmax(340px,430px) 1fr;gap:0;background:#111318}
+.sidebar{background:#1b1c20;border-right:1px solid #34343b;box-shadow:8px 0 30px #0002;backdrop-filter:none}
+.sb-header{padding:20px 20px 16px;border-bottom:1px solid #34343b}
+.brand-logo{height:42px;max-width:140px}
+.brand-title{font-size:17px;letter-spacing:-.025em}
+.brand-sub{font-size:12px;color:#b8b5c2}
+.gps-btn{padding:10px 15px;border-radius:999px;background:#343344;border:1px solid transparent;color:#e5e0ff;font-size:12px;min-height:40px}
+.gps-btn:hover{background:#48465d;border-color:#8e89c6}
+.stats-strip{padding:14px 18px;background:#1b1c20;gap:8px}
+.stat-box{background:#25262b;border:1px solid #393940;border-radius:16px;padding:10px 6px}
+.stat-val{font-size:19px;color:#d9d5ff}
+.stat-lbl{font-size:10px;color:#b8b5c2;margin-top:4px}
+.search-wrap{padding:15px 18px}
+input,select,textarea,.search-input{background:#303137!important;color:#f1eff7!important;border:1px solid #45444c!important;border-radius:18px!important;outline:none}
+input:focus,select:focus,textarea:focus,.search-input:focus{border-color:#b9b4f8!important;box-shadow:0 0 0 3px #b9b4f81c}
+button,.btn,.action-btn{border-radius:999px;transition:transform .16s ease,background .16s ease,box-shadow .16s ease}
+button:active,.btn:active,.action-btn:active{transform:scale(.97)}
+.primary-btn,.btn-primary,.gps-action{background:#c6c1ff!important;color:#292548!important;border:0!important;font-weight:700}
+button:not(.primary-btn):not(.btn-primary):not(.gps-btn):not(.close-btn){background:#34343b;color:#e5e1ea;border-color:#494850}
+button:hover{filter:brightness(1.08)}
+.site-list,.list-container{padding:8px 14px 20px}
+.site-item,.location-item,.list-card{background:#25262b;border:1px solid #393940;border-radius:20px;padding:15px;margin:8px 4px;transition:background .18s,border-color .18s,transform .18s}
+.site-item:hover,.location-item:hover,.list-card:hover{background:#303137;border-color:#77738d;transform:translateY(-1px)}
+.site-item.active,.location-item.active,.list-card.active{background:#353344;border-color:#aaa5ed}
+#mapStage{background:#202126}
+.leaflet-control-zoom a{background:#303137!important;color:#f1eff7!important;border-color:#45444c!important}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#25262b;color:#f1eff7}
+.modal,.dialog,.settings-panel{background:#25262b;border:1px solid #45444c;border-radius:28px;box-shadow:0 24px 80px #0007}
+.modal-header,.dialog-header{border-bottom:1px solid #393940}
+.badge,.chip,.tag{border-radius:999px;background:#343344;color:#d9d5ff;padding:5px 10px}
+hr{border-color:#393940}
+#appLoader{background:#111318}
+#loaderCaption{color:#d9d5ff}
+@media(max-width:900px){
+ .shell{grid-template-columns:1fr;grid-template-rows:minmax(0,48dvh) 1fr}
+ .sidebar{grid-row:2;height:52dvh;border-right:0;border-top:1px solid #34343b;box-shadow:0 -8px 28px #0003}
+ #mapStage{grid-row:1;min-height:0}
+ .sb-header{padding:12px 15px}
+ .brand-logo{height:34px}
+ .stats-strip{padding:9px 12px}
+ .stat-box{padding:7px 4px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
   </style>
 </head>
 <body>
